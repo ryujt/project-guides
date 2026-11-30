@@ -31,14 +31,20 @@ case "${1:-}" in
 esac
 
 INSTALLER_DIR="$(CDPATH= cd "$(dirname "$0")" && pwd)"
-SKILLS_DIR="${GEMINI_SKILLS_DIR:-$HOME/.gemini/skills}"
+DEFAULT_SKILLS_DIR="$HOME/.gemini/skills"
+SKILLS_DIR="${GEMINI_SKILLS_DIR:-$DEFAULT_SKILLS_DIR}"
+# Git Bash accepts both drive-letter paths and /c/... paths, including before creation.
+if command -v cygpath >/dev/null 2>&1; then
+  DEFAULT_SKILLS_DIR="$(cygpath -au "$DEFAULT_SKILLS_DIR")"
+  SKILLS_DIR="$(cygpath -au "$SKILLS_DIR")"
+fi
 ALIAS_MANIFEST="$HOME/.agents/skills/project-guides/.installed-skills"
 
 case "${1:-}" in
   --uninstall|-u) ;;
   *)
-    if [ "$SKILLS_DIR" = "$HOME/.gemini/skills" ] && [ -f "$ALIAS_MANIFEST" ]; then
-      if [ -d "$SKILLS_DIR/project-guides" ]; then
+    if [ -f "$ALIAS_MANIFEST" ] && { [ "$SKILLS_DIR" = "$DEFAULT_SKILLS_DIR" ] || [ "$SKILLS_DIR" -ef "$DEFAULT_SKILLS_DIR" ]; }; then
+      if [ -d "$SKILLS_DIR/project-guides" ] && ! [ "$SKILLS_DIR" -ef "$HOME/.agents/skills" ]; then
         echo "중복 정리: $SKILLS_DIR 의 이전 Gemini CLI 사본을 제거한다."
         sh "$INSTALLER_DIR/agent-skills.sh" gemini "$SKILLS_DIR" --uninstall
       fi

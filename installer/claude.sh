@@ -40,7 +40,7 @@ HOOK_MARKER="$SHARED_NAME/hooks/skill-trigger.sh"   # 설정 파일에서 우리
 
 title_of() {
   # 마크다운 파일의 첫 번째 "# " 제목을 추출한다
-  sed -n 's/^# //p' "$1" | head -1
+  sed -n 's/^# //p' "$1" | head -1 | tr -d '\r'
 }
 
 slug_of() {
@@ -173,13 +173,13 @@ if (Object.keys(hooks).length) s.hooks = hooks; else delete s.hooks;
 fs.mkdirSync(require('path').dirname(file), { recursive: true });
 fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
 NODE
-  elif command -v python3 >/dev/null 2>&1; then
+  elif command -v python3 >/dev/null 2>&1 && python3 -V >/dev/null 2>&1; then
     python3 - "$SETTINGS_FILE" "$HOOK_MARKER" "$action" "$cmd" <<'PY'
 import json, os, sys
 file, marker, action, cmd = sys.argv[1:5]
 s = {}
 if os.path.exists(file):
-    text = open(file, encoding='utf-8').read().strip()
+    text = open(file, encoding='utf-8-sig').read().strip()
     if text:
         try:
             s = json.loads(text)
@@ -265,7 +265,7 @@ uninstall() {
   if [ -f "$MANIFEST" ]; then
     while IFS= read -r name; do
       [ -n "$name" ] || continue
-      case "$name" in */*|.*) continue ;; esac   # 경로 이탈 방지
+      case "$name" in */*|*\\*|*:*|.*) continue ;; esac   # 경로 이탈 방지
       if [ -d "$SKILLS_DIR/$name" ]; then
         rm -rf "${SKILLS_DIR:?}/${name:?}"
         echo "제거: $name"
@@ -314,6 +314,7 @@ install_shared_skill() {
   cp -R "$REPO_ROOT/prompts" "$SHARED_DIR/prompts"
   cp -R "$REPO_ROOT/examples" "$SHARED_DIR/examples"
   cp "$REPO_ROOT/README.md" "$SHARED_DIR/README.md"
+  cp "$REPO_ROOT/install.md" "$SHARED_DIR/install.md"
 
   guide_list=""
   for f in "$SHARED_DIR"/guides/*.md; do

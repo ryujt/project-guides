@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {
-  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync,
+  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -99,6 +99,17 @@ test('defers to an existing ~/.agents/skills installation to avoid Gemini skill 
     succeeded(run('gemini.sh', [], { GEMINI_SKILLS_DIR: explicit }));
     assert.ok(existsSync(path.join(explicit, 'project-guides/SKILL.md')),
       'an explicit destination is installed regardless of the alias');
+  });
+});
+
+test('keeps the shared installation when the default Gemini directory links to Codex skills', () => {
+  withInstallation(({ home, run }) => {
+    succeeded(run('codex.sh'));
+    const alias = path.join(home, '.agents/skills');
+    mkdirSync(path.join(home, '.gemini'));
+    symlinkSync(alias, path.join(home, '.gemini/skills'), 'dir');
+    succeeded(run('gemini.sh', [], { GEMINI_SKILLS_DIR: alias }));
+    assert.ok(existsSync(path.join(alias, 'project-guides/SKILL.md')));
   });
 });
 

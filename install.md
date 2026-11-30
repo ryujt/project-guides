@@ -1,12 +1,22 @@
 # 설치 및 사용 방법
 
-기본 설치는 Navigation·State를 Mermaid 코드 블록으로, Job Flow를 상대 경로로 삽입한 SVG 이미지로 작성하도록 설정한다. 기존 SmartMD 코드 블록을 사용하려면 `bash installer/install.sh --smartmd`로 설치한다. 같은 명령에서 옵션을 바꿔 재설치하면 이후 작성할 문서에 적용된다. [다이어그램 출력 가이드](guides/diagram-output-guide.md)
+기본 설치는 Navigation·State를 Mermaid 코드 블록으로, Job Flow를 상대 경로로 삽입한 SVG 이미지로 작성하도록 설정한다. 기존 SmartMD 코드 블록을 사용하려면 운영체제별 설치 명령에 `--smartmd`를 붙인다. 같은 명령에서 옵션을 바꿔 재설치하면 이후 작성할 문서에 적용된다. [다이어그램 출력 가이드](guides/diagram-output-guide.md)
 
 이 저장소의 `guides/`·`prompts/` 문서와 `examples/` 예제를 개인 스킬과 함께 설치한다. `installer/install.sh`는 Claude Code·Codex·Gemini CLI를 한 번에 설치한다. 각각 설치하려면 `installer/claude.sh`·`installer/codex.sh`·`installer/gemini.sh`를 사용한다. 기본 설치 경로는 Claude Code가 `~/.claude/skills`, Codex가 `~/.agents/skills`, Gemini CLI가 `~/.gemini/skills`다. Codex·Gemini CLI용 스킬은 공통 생성기 `installer/agent-skills.sh`가 같은 내용으로 만든다.
 
 ## 1. 설치
 
 ### 방법 A — Claude Code·Codex·Gemini CLI 통합 설치
+
+Windows에서는 [Git for Windows](https://gitforwindows.org/)를 설치한 뒤 저장소 루트의 PowerShell 또는 명령 프롬프트에서 실행한다.
+
+```powershell
+.\installer\install.cmd
+```
+
+SmartMD로 업데이트할 때는 `.\installer\install.cmd --smartmd`, 모두 제거할 때는 `.\installer\install.cmd --uninstall`을 실행한다. Git Bash를 사용자 지정 위치에 설치해 찾지 못하면 `CLAUDE_CODE_GIT_BASH_PATH`에 해당 `bin\bash.exe`의 전체 경로를 지정한다. 개별 도구만 설치하려면 Git Bash에서 아래 도구별 Bash 명령을 실행한다.
+
+macOS·Linux 터미널이나 Git Bash에서는 저장소 루트에서 다음을 실행한다.
 
 ```bash
 bash installer/install.sh
@@ -191,6 +201,14 @@ bash installer/gemini.sh --uninstall
 ## 6. 설치 프로그램 검증
 
 자동·수동 검증과 재실행은 [테스트 실행 이력 기준](guides/module-boundary-guide.md#테스트-실행-이력)에 따라 이전 관련 이력을 확인하고 결과와 다음 확인 사항을 남긴다.
+
+Windows에서는 PowerShell 또는 명령 프롬프트에서 다음 명령으로 Windows 진입점과 임시 경로의 설치·갱신·제거를 검사한다.
+
+```powershell
+node --test installer/windows.test.mjs
+```
+
+macOS·Linux에서는 다음 명령으로 셸 설치기를 검사한다.
 
 ```bash
 node --test installer/*.test.mjs

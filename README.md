@@ -1,13 +1,23 @@
 # Project Guides
 
-기본 설치는 Navigation·State를 Mermaid 코드 블록으로, Job Flow를 상대 경로로 삽입한 SVG 이미지로 작성하도록 설정한다. 기존 SmartMD 코드 블록을 사용하려면 `bash installer/install.sh --smartmd`로 설치한다. 같은 명령에서 옵션을 바꿔 재설치하면 이후 작성할 문서에 적용된다. [다이어그램 출력 가이드](guides/diagram-output-guide.md)
+기본 설치는 Navigation·State를 Mermaid 코드 블록으로, Job Flow를 상대 경로로 삽입한 SVG 이미지로 작성하도록 설정한다. 기존 SmartMD 코드 블록을 사용하려면 아래 설치 명령에 `--smartmd`를 붙인다. 같은 명령에서 옵션을 바꿔 재설치하면 이후 작성할 문서에 적용된다. [다이어그램 출력 가이드](guides/diagram-output-guide.md)
 
 프로젝트를 설계·구현할 때 AI에게 전달하는 프롬프트와 개발 가이드 모음이다. **각 조각이 상대의 구현을 몰라도 공개 계약으로 협력하고, 한 작업에 필요한 맥락을 작게 유지하는 것**을 목표로 한다.
 
 - [`guides/`](guides/): 설계 원칙·문서 양식·독자 다이어그램 DSL과 검사 도구(`tools/`). 필요한 주제만 참조한다.
 - [`prompts/`](prompts/): 현재 작업의 목표와 함께 AI에게 전달하는 실행 프롬프트.
 - [`examples/diagram/`](examples/diagram/README.md)에서 필요한 작성 예제와 시나리오 절을 찾는다.
-- Claude Code·Codex·Gemini CLI 설치와 호출 방법은 저장소 루트의 `install.md`를 참조한다. `bash installer/install.sh`로 모두 설치하거나, `installer/claude.sh`·`installer/codex.sh`·`installer/gemini.sh`로 각각 설치한다. 설치 후 `asis`·`tobe`·`jobflow` 등이 들어간 일반 요청의 작업 의도에 맞춰 스킬을 선택할 수 있다. 설치된 문서 사본에서는 재설치가 필요 없다.
+
+## 스킬 설치
+
+저장소 루트에서 운영체제에 맞는 명령을 실행하면 Claude Code·Codex·Gemini CLI용 스킬을 함께 설치하거나 업데이트한다.
+
+| 환경 | 설치 명령 |
+| --- | --- |
+| Windows PowerShell 또는 명령 프롬프트(Git for Windows 필요) | `.\installer\install.cmd` |
+| macOS·Linux 터미널 | `bash installer/install.sh` |
+
+SmartMD로 설치하려면 같은 명령에 `--smartmd`를, 제거하려면 `--uninstall`을 붙인다. 설치 후에는 `asis 분석해줘`나 `jobflow 작성해줘`처럼 요청할 수 있다. 도구별 설치와 경로 설정은 [설치 및 사용 방법](install.md)을 참고한다.
 
 ## 처음 사용할 때
 

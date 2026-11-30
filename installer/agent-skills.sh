@@ -35,7 +35,7 @@ MANIFEST="$SHARED_DIR/.installed-skills"
 
 title_of() {
   # 마크다운 파일의 첫 번째 "# " 제목을 추출한다
-  sed -n 's/^# //p' "$1" | head -1
+  sed -n 's/^# //p' "$1" | head -1 | tr -d '\r'
 }
 
 slug_of() {
@@ -82,7 +82,7 @@ uninstall() {
   if [ -f "$MANIFEST" ]; then
     while IFS= read -r name; do
       [ -n "$name" ] || continue
-      case "$name" in */*|.*) continue ;; esac   # 경로 이탈 방지
+      case "$name" in */*|*\\*|*:*|.*) continue ;; esac   # 경로 이탈 방지
       if [ -d "$SKILLS_DIR/$name" ]; then
         rm -rf "$SKILLS_DIR/$name"
         echo "제거: $name"
