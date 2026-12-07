@@ -8,7 +8,7 @@
 
 ## 파일 저장 위치
 
-[공통 산출물 배치 가이드](../guides/system-design-output-guide.md#저장-위치와-고정-구조)의 고정 구조를 적용해 `docs/design/{DATE}/to-be/`에 작성한다. 날짜·폴더 재사용·상대 링크·파일 분리 규칙은 이 가이드를 따른다. 아래에서는 각 문서의 내용을 정의한다.
+[공통 산출물 배치 가이드](../guides/system-design-output-guide.md#저장-위치와-고정-구조)의 고정 구조를 적용해 설계 문서를 `docs/design/{DATE}/to-be/`에 작성한다. [기능 목록과 이벤트 목록](../guides/system-design-output-guide.md#기능-목록과-이벤트-목록) 기준으로 `docs/feature-list.md`와 `docs/event-list.md`도 함께 생성하거나 갱신한다.
 
 ## system-design-to-be.md
 
@@ -20,7 +20,7 @@
   - Mermaid로 작성한 목표 시스템 구성도와 간단한 설명
   - 서비스·모듈별 책임·공개 계약·데이터 소유권
 - 핵심 용어 목록
-- 기능 목록
+- 주요 기능과 진입점, 기능 목록과 이벤트 목록의 해당 설계 구획으로 가는 링크
 - 주요 설계 결정: 검토한 대안과 선택 이유·비용·위험
 - 구현 및 검증 계획: 작업 순서·시나리오별 검증 방법·미확정 사항
 

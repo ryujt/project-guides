@@ -648,7 +648,7 @@ AS-IS 브리프가 있으면 그 경계 목록·이슈 ID·기준선이 TO-BE의
 node guides/tools/design-doc-check.mjs [--renderer <path>] [--out <dir>] [--strict] <file-or-dir>...
 ```
 
-- 위 경로는 가이드 묶음의 루트(`guides/`가 있는 폴더)에서 부를 때다. 다른 프로젝트에서는 스크립트를 가이드 사본 경로로 부르고, 문서 폴더는 그 프로젝트 기준으로 준다 — `node <가이드 사본>/guides/tools/design-doc-check.mjs docs/design/<DATE>`.
+- 위 경로는 가이드 묶음의 루트(`guides/`가 있는 폴더)에서 부를 때다. 다른 프로젝트에서는 스크립트를 가이드 사본 경로로 부르고, 문서 폴더는 그 프로젝트 기준으로 준다 — `node <가이드 사본>/guides/tools/design-doc-check.mjs docs/design/<DATE> docs/feature-list.md docs/event-list.md`.
 - 출력은 `LEVEL CODE file:line 메시지` 줄이고, 끝에 파일·jobflow 블록·FAIL·WARN 수를 세는 집계(`files=… blocks=… fail=… warn=…`)가 나온다.
 - exit 0 = FAIL 없음, 1 = FAIL 있음, 2 = 사용법 오류. `--strict`는 WARN도 실패로 센다.
 

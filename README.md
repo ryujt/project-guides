@@ -85,7 +85,7 @@ SmartMD로 설치하려면 같은 명령에 `--smartmd`를, 제거하려면 `--u
 
 `wrtite-readme-guide.md`는 기존 링크 호환성을 위해 현재 파일명을 유지한다.
 
-AS-IS·TO-BE 설계 문서를 쓸 때 함께 보는 자료다. 문서 내용은 각 프롬프트, 고정 폴더 구조·화면별 HTML은 [공통 산출물 배치](guides/system-design-output-guide.md)를 따른다.
+AS-IS·TO-BE 설계 문서를 쓸 때 함께 보는 자료다. 두 설계 모두 설계 본문과 함께 `docs/feature-list.md`와 `docs/event-list.md`를 생성하거나 갱신한다. 목록의 형식과 설계별 저장 기준은 [공통 산출물 배치](guides/system-design-output-guide.md#기능-목록과-이벤트-목록)를 따른다.
 
 - Job Flow의 관찰 수준은 [Method-R](guides/method-R.md)에서 선택한다. 시스템 전체와 외부 주체의 협력은 [매크로 시나리오 작성과 검토](guides/method-R.md#33-매크로-시나리오-작성과-검토)를 따른다. 매크로의 시스템을 내부 서비스로 확대할 때는 [시스템뷰의 작성과 검토](guides/method-R.md#시스템뷰의-작성과-검토)를 따른다. 도표를 읽거나 작성할 때는 [수신 객체의 판단과 결과 분기](guides/method-R.md#25-처리-결과의-분기로-메시지를-보내는-이유를-드러낸다)와 [화살표 양 끝을 표시하는 설명](guides/job-flow-diagram-guide.md#다이어그램-하단-설명)을 함께 본다.
 - 화면: [Navigation 가이드](guides/navigation-diagram-guide.md#시나리오별-상세-분석)에 따라 대상 과업의 진입·분기·결과·복귀를 조사·설계하고, 과업별 다이어그램·짧은 흐름 설명·화면 확인 링크로 정리한다. 각 시나리오의 `화면 확인 링크` 표에서 페이지별 한 행에 기본 화면과 사용하는 장면의 직접 링크를 모은다. 조사 근거·미확인은 분석서·설계서에 기록한다. [페이지·장면 목록](guides/system-design-output-guide.md#페이지장면-목록)을 원본으로 Navigation·[Layout](guides/screen-layout-guide.md)·HTML을 대응시키고, 페이지마다 HTML 한 파일 안에 해당 장면을 담는다. 파일 통합은 조사·설명 범위를 줄이는 근거가 아니다.
