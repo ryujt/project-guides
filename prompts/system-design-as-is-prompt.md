@@ -14,7 +14,7 @@
 
 ## 파일 저장 위치
 
-[공통 산출물 배치 가이드](../guides/system-design-output-guide.md#저장-위치와-고정-구조)의 고정 구조를 적용해 설계 문서를 `docs/design/{DATE}/as-is/`에 작성한다. [기능 목록과 이벤트 목록](../guides/system-design-output-guide.md#기능-목록과-이벤트-목록) 기준으로 `docs/feature-list.md`와 `docs/event-list.md`도 함께 생성하거나 갱신한다.
+[공통 산출물 배치 가이드](../guides/system-design-output-guide.md#저장-위치와-고정-구조)의 고정 구조를 적용해 설계 문서를 `docs/design/{DATE}/as-is/`에 작성한다. [기능 목록과 이벤트 목록](../guides/system-design-output-guide.md#기능-목록과-이벤트-목록) 기준에 따라 같은 폴더에 `feature-list.md`와 `event-list.md`를 생성하거나 갱신한다.
 
 ## system-design-as-is.md
 
@@ -24,7 +24,7 @@
 - 시스템 구조
   - Mermaid로 작성한 시스템 구성도와 간단한 설명
 - 핵심 용어 목록
-- 주요 기능과 진입점, 기능 목록과 이벤트 목록의 해당 설계 구획으로 가는 링크
+- 주요 기능과 진입점, 기능 목록과 이벤트 목록으로 가는 상대 링크
 
 기능 목록의 항목은 실제 진입점과 연결하고, UI 기능에서는 `navigation.md`의 시나리오 절로 이동할 수 있게 한다. 전체 페이지·장면 목록은 `screen-layout.md`, 시나리오별 이동 흐름은 `navigation.md`를 원본으로 두고 링크한다. 조사 근거·기준선·검증·미확인 기록은 이 분석서에 모으며, 별도 조사 문서를 늘리지 않는다.
 
