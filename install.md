@@ -83,6 +83,7 @@ Gemini CLI는 `~/.gemini/skills`와 함께 별칭 경로 `~/.agents/skills`(Code
 
 | 명령 | 하는 일 |
 |---|---|
+| `/ollama-scan` | [Ollama 연결 설정과 시험 명령](prompts/ollama-scan-prompt.md)에 따라 소스·Git 이력에서 질문별 근거를 추출 |
 | `/system-design-as-is` | 기존 코드베이스를 분석해 AS-IS 설계 분석 문서 생성 |
 | `/system-design-to-be` | 요구·제약으로 신규·개선 TO-BE 설계 문서 생성(AS-IS 없이 시작 가능) |
 | `/scenario-state-analysis` | 참여자별 시도·외부 사건·상태 변화와 E2E 판정 기준 작성. 검증 범위가 넓으면 색인에서 업무별·복합 사례를 연결. AS-IS·TO-BE 설계에도 포함 |

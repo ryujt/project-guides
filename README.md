@@ -32,6 +32,7 @@ SmartMD로 설치하려면 같은 명령에 `--smartmd`를, 제거하려면 `--u
 
 | 하려는 일 | 시작 문서 | 추가로 읽을 기준 |
 | --- | --- | --- |
+| 많은 코드 파일·Git 이력에서 질문별 근거 수집 | [Ollama 분석 스킬과 시험 명령](prompts/ollama-scan-prompt.md) | 소스·부모별 변경에서 후보를 추출한 뒤 원본과 호출 경로로 검증 |
 | 기존 시스템의 현재 구조 분석 | [system-design-as-is-prompt](prompts/system-design-as-is-prompt.md) | 대상 UI 전체의 페이지·장면·과업 조사와 시나리오별 상세 분석, 현재 업무의 시나리오 기반 상태 전이 분석서 |
 | 시스템 신규·개선 설계 | [system-design-to-be-prompt](prompts/system-design-to-be-prompt.md) | 요구·제약과 목표 구조·시나리오 검증, 목표 업무의 시나리오 기반 상태 전이 분석서. AS-IS는 있는 경우 참고 |
 | 시나리오 기반 상태 전이 분석서만 작성 | [scenario-state-analysis-prompt](prompts/scenario-state-analysis-prompt.md) | 이용자·운영자·연동 주체별 시도와 경합, 상태도 하단 해설, E2E 테스트 케이스와 설계 검토 항목 |

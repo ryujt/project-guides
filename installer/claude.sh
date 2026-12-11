@@ -63,6 +63,7 @@ desc_of() {
     multi-agent-task)            echo "Architect·Critic·Developer·Tester 등 여러 전문 에이전트가 분업·상호 견제하며 작업을 수행한다" ;;
     ux-ui-improvement)           echo "유사 서비스 벤치마킹·오픈소스 리서치를 기반으로 UX/UI 개선 설계안을 도출한다" ;;
     comprehensive-test)          echo "변경 위험에 맞는 계측·테스트·결함 수정으로 품질을 검증한다. 필요한 검증이 통과하면 반복을 끝낸다" ;;
+    ollama-scan)                 echo "Ollama로 다수의 코드 파일 또는 Git 이력을 분석해 사용자 질문과 관련된 근거를 추출하고 원본에서 검증한다" ;;
     code-review-report)          echo "기존 코드의 동작과 구조를 검토하고 발견 사항의 근거, 우선순위와 개선안을 보고한다" ;;
     site-design)                 echo "사이트(웹 서비스) 전체 설계 문서를 생성한다" ;;
     verify-first-implementation) echo "설계서를 구현하거나 요구사항으로 프로젝트를 구현할 때 작은 단위와 설계 가정을 먼저 검증하고, 통과한 단위를 재사용 단위(라이브러리·서비스 등)로 확정해 조립한다. '설계서를 구현해줘', '모듈별로 먼저 검증한 뒤 조립' 요청 시 사용. 한 모듈 안에서 끝나고 외부 가정이 없는 작은 수정에는 쓰지 않는다" ;;
@@ -74,6 +75,7 @@ keywords_of() {
   # 요청 문장에서 이 스킬을 고르게 하는 트리거 키워드. '|' 로 구분하며 대소문자는 무시한다.
   # 영문 키워드는 단어 경계로 매칭하므로 basis·October 같은 다른 단어 안의 부분 문자열에는 걸리지 않는다.
   case "$1" in
+    ollama-scan)                 echo "ollama-scan|Ollama로 코드 분석|Ollama로 Git 이력 분석" ;;
     system-design-as-is)         echo "asis|as-is|as_is|애즈이즈|현재 시스템 분석|현행 시스템 분석|현행 분석" ;;
     system-design-to-be)         echo "tobe|to-be|to_be|투비|개선 설계|신규 시스템 설계|시스템 설계 문서" ;;
     feature-design)              echo "기능 설계|feature design|feature-design" ;;

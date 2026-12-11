@@ -1,3 +1,4 @@
 .omc/
 .DS_Store
 .design-doc-check/
+.env.ollama
